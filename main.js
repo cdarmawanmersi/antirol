@@ -312,7 +312,8 @@ function initGL() {
   // A DOM slot's centre and size, in world units at z = 0. The pack slot must fit box + blister.
   const slotWorld = (el) => {
     const r = el.getBoundingClientRect(), f = VIEW_H / innerHeight;
-    const [fw, fh] = el !== packSlot ? [3.9, 2.6] : isWide(r) ? [7.4, 2.7] : [3.9, 4.6];
+    // Stacked (phones): leave room right of the box for the open flap, which swings out about 0.6 units.
+    const [fw, fh] = el !== packSlot ? [3.9, 2.6] : isWide(r) ? [7.4, 2.7] : [4.6, 4.6];
     return {
       x: (r.left + r.width / 2 - innerWidth / 2) * f,
       y: (innerHeight / 2 - r.top - r.height / 2) * f,
@@ -367,7 +368,7 @@ function initGL() {
       box.quaternion.copy(q);
       const s = lerp(A.s, B.s, t);
       box.position.set(lerp(A.x, B.x, t), lerp(A.y, B.y, t) + (1 - drop) * VIEW_H * 1.1, Math.sin(Math.PI * t) * 1.2);
-      box.position.x -= wide ? present * (BL.w + 0.3) / 2 * s : 0; // centre the box + blister pair
+      box.position.x -= (wide ? (BL.w + 0.3) / 2 : 0.31) * present * s; // centre the pair; on phones, the box + open flap
       box.position.y += wide ? 0 : present * (BL.h + 0.3) / 2 * s;
       box.scale.setScalar(s * (1 + 0.06 * pulse));
       box.updateMatrixWorld(true);

@@ -62,7 +62,7 @@ section { padding: 96px var(--gutter); }
 /* Hero: wordmark, box, then the words, stacked */
 .hero { min-height: 100vh; min-height: 100svh; display: grid; grid-template-areas: "word" "slot" "sub" "copy"; align-content: center; padding-top: 80px; padding-bottom: 48px; }
 .hero h1 { display: contents; }
-.hero .word { grid-area: word; display: block; overflow: hidden; font: 800 clamp(64px, 14.5vw, 236px)/.9 var(--display); letter-spacing: -.055em; color: var(--accent); margin-left: -.04em; }
+.hero .word { grid-area: word; display: block; overflow: hidden; font: 800 clamp(64px, 22vw, 236px)/.9 var(--display); /* fills a phone's width */ letter-spacing: -.055em; color: var(--accent); margin-left: -.04em; }
 .hero .word span { display: block; }
 .hero .slot { grid-area: slot; height: 40vh; height: 40svh; }
 .hero .sub { grid-area: sub; font: 400 clamp(22px, 2.6vw, 38px)/1.15 var(--display); letter-spacing: -.02em; }
@@ -130,7 +130,7 @@ footer p { max-width: 44ch; }
 .makers { display: grid; gap: 10px; margin-top: 40px; } /* stacked on phones: the CR Sanjiu | KPC lockup is too wide for half a screen */
 .makers figure { margin: 0; display: grid; gap: 10px; align-content: start; padding: 14px 16px 16px; border-radius: 20px; background: var(--paper); color: var(--paper-ink); }
 .makers figcaption { font-size: 13px; opacity: .7; }
-.makers img { width: 100%; height: 34px; object-fit: contain; object-position: left center; }
+.makers img { width: 100%; height: 44px; object-fit: contain; object-position: left center; }
 footer .big { display: block; font: 800 21.5vw/.8 var(--display); letter-spacing: -.06em; color: var(--accent); margin: 56px 0 0 -.04em; }
 footer .end { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; font-size: 14px; }
 footer .end a { padding: 14px 0; }
@@ -149,6 +149,7 @@ footer .end a { padding: 14px 0; }
   .slot { height: min(56vh, 520px); }
 
   .hero { grid-template-columns: 1fr 1.15fr; grid-template-areas: "word word" "sub slot" "copy slot"; grid-template-rows: auto auto 1fr; column-gap: 32px; padding-top: 96px; padding-bottom: 120px; }
+  .hero .word { font-size: clamp(64px, 14.5vw, 236px); }
   .hero .slot { height: min(52vh, 540px); }
   .hero .sub { align-self: end; margin-top: 4vh; }
   .hero .copy { align-self: start; gap: 22px; margin-top: 22px; }
