@@ -70,7 +70,9 @@ Logos and the box render are official brand assets and are never AI-generated or
 
 ## Deploying
 
-`dist/` is a static site. Before going live, replace `GANTI-DOMAIN` in the `og:image` meta tag in `index.html` with the real domain. Link previews in WhatsApp and LinkedIn need an absolute URL.
+Live at **https://antirol.vercel.app**. Vercel builds every push to `main`, and `vercel.json` points it at `dist/`.
+
+`dist/` is a plain static site, so any static host works. If the domain changes, update `og:url` and `og:image` in `index.html`, because link previews in WhatsApp and LinkedIn need absolute URLs.
 
 ## Credits
 
