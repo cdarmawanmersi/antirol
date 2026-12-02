@@ -253,14 +253,40 @@ function initGL() {
   hinge.add(new THREE.Mesh(new THREE.BoxGeometry(0.01, BOX.h, BOX.d).translate(0.005, 0, BOX.d / 2), [mat(side), card, card, card, card, card]));
   box.add(hinge);
 
-  // One blister of 12 soft capsules (6 × 2). It waits inside the carton, empty, until the box is opened.
-  const BL = { w: 3, h: 1.6 };
-  const POCKETS = Array.from({ length: 12 }, (_, k) => new THREE.Vector3(((k % 6) - 2.5) * 0.46, (0.5 - Math.floor(k / 6)) * 0.7, 0.13));
+  // One blister of 12 soft capsules, matching the real pack (reference photos): 4 × 3 pockets on rose-pink
+  // embossed foil, rounded corners, about 1.9 : 1. It waits inside the carton, empty, until the box is opened.
+  const BL = { w: 2.5, h: 1.3 };
+  const POCKETS = Array.from({ length: 12 }, (_, k) => new THREE.Vector3(((k % 4) - 1.5) * 0.6, (1 - Math.floor(k / 4)) * 0.41, 0.112));
+  const foil = (() => {
+    const W = 1000, H = 520, c = Object.assign(document.createElement('canvas'), { width: W, height: H });
+    const g = c.getContext('2d');
+    g.fillStyle = '#D898AD'; g.fillRect(0, 0, W, H);
+    g.lineWidth = 2;
+    for (let i = -H; i < W; i += 9) { // diagonal knurl, like the embossed foil in the photos
+      g.strokeStyle = 'rgba(255,255,255,.22)'; g.beginPath(); g.moveTo(i, 0); g.lineTo(i + H, H); g.stroke();
+      g.strokeStyle = 'rgba(110,40,70,.16)'; g.beginPath(); g.moveTo(i + H, 0); g.lineTo(i, H); g.stroke();
+    }
+    for (const p of POCKETS) { // the pale flattened ring where each pocket is formed
+      const x = (p.x / BL.w + 0.5) * W, y = (0.5 - p.y / BL.h) * H;
+      g.lineWidth = 12; g.strokeStyle = 'rgba(255,240,245,.5)'; // on the dome's base, so the two read as one ring
+      g.beginPath(); g.ellipse(x, y, (0.24 / BL.w) * W, (0.17 / BL.h) * H, 0, 0, Math.PI * 2); g.stroke();
+    }
+    const t = tex(new THREE.CanvasTexture(c));
+    t.repeat.set(1 / BL.w, 1 / BL.h); t.offset.set(0.5, 0.5); // ExtrudeGeometry UVs are shape coordinates
+    return t;
+  })();
+  const r = 0.12, hw = BL.w / 2, hh = BL.h / 2;
+  const outline = new THREE.Shape().moveTo(-hw + r, -hh).lineTo(hw - r, -hh).quadraticCurveTo(hw, -hh, hw, -hh + r)
+    .lineTo(hw, hh - r).quadraticCurveTo(hw, hh, hw - r, hh).lineTo(-hw + r, hh).quadraticCurveTo(-hw, hh, -hw, hh - r)
+    .lineTo(-hw, -hh + r).quadraticCurveTo(-hw, -hh, -hw + r, -hh);
   const blister = new THREE.Group();
-  blister.add(new THREE.Mesh(new THREE.BoxGeometry(BL.w, BL.h, 0.02), new THREE.MeshStandardMaterial({ color: '#F1F2F5', metalness: 0.35, roughness: 0.3 })));
+  blister.add(new THREE.Mesh(
+    new THREE.ExtrudeGeometry(outline, { depth: 0.02, bevelEnabled: false }).translate(0, 0, -0.01),
+    [new THREE.MeshStandardMaterial({ map: foil, metalness: 0.45, roughness: 0.32 }), // faces
+      new THREE.MeshStandardMaterial({ color: '#E6E8EC', metalness: 0.6, roughness: 0.3 })])); // edges
   const domes = new THREE.InstancedMesh(
-    new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2).scale(0.24, 0.15, 0.26),
-    new THREE.MeshPhysicalMaterial({ color: '#ffffff', transparent: true, opacity: 0.25, roughness: 0.05, clearcoat: 1, depthWrite: false }),
+    new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2).scale(0.235, 0.165, 0.23),
+    new THREE.MeshPhysicalMaterial({ color: '#ffffff', transparent: true, opacity: 0.22, roughness: 0.04, clearcoat: 1, depthWrite: false }),
     POCKETS.length);
   POCKETS.forEach((p, k) => domes.setMatrixAt(k, new THREE.Matrix4().makeTranslation(p.x, p.y, 0.01)));
   blister.add(domes);
@@ -270,11 +296,19 @@ function initGL() {
   // There are exactly as many as blister pockets, because at the end they all land in it.
   const N = POCKETS.length;
   const caps = new THREE.InstancedMesh(
-    new THREE.SphereGeometry(1, 32, 16).scale(1, 0.6, 0.6),
-    // No transmission: it re-renders the whole scene every frame, too costly on phones for capsules this small.
-    new THREE.MeshPhysicalMaterial({
-      color: '#F2B13E', roughness: 0.15, clearcoat: 1, clearcoatRoughness: 0.08,
-      sheen: 0.6, sheenColor: new THREE.Color('#FFE3A3'), emissive: new THREE.Color('#7A3E00'), emissiveIntensity: 0.15,
+    new THREE.SphereGeometry(1, 32, 16).scale(1, 0.66, 0.55), // short oval softgel, as in the photos
+    // Clear golden gelatin, glossy. No transmission: it re-renders the whole scene every frame, too costly on phones.
+    Object.assign(new THREE.MeshPhysicalMaterial({
+      color: '#B38A16', roughness: 0.03, clearcoat: 1, clearcoatRoughness: 0.02, ior: 1.5, envMapIntensity: 1.6,
+      emissive: new THREE.Color('#C9A21E'),
+    }), {
+      // Fake translucency: a narrow glow through the middle, edges falling off to deep amber.
+      onBeforeCompile: (sh) => {
+        sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', `
+          float facing = abs(dot(normal, normalize(vViewPosition)));
+          diffuseColor.rgb *= mix(0.3, 0.85, facing);
+          totalEmissiveRadiance *= 0.05 + 0.95 * pow(facing, 4.0);`);
+      },
     }), N);
   caps.frustumCulled = false;
   scene.add(caps);
@@ -313,7 +347,7 @@ function initGL() {
   const slotWorld = (el) => {
     const r = el.getBoundingClientRect(), f = VIEW_H / innerHeight;
     // Stacked (phones): leave room right of the box for the open flap, which swings out about 0.6 units.
-    const [fw, fh] = el !== packSlot ? [3.9, 2.6] : isWide(r) ? [7.4, 2.7] : [4.6, 4.6];
+    const [fw, fh] = el !== packSlot ? [3.9, 2.6] : isWide(r) ? [6.6, 2.7] : [4.6, 4.0];
     return {
       x: (r.left + r.width / 2 - innerWidth / 2) * f,
       y: (innerHeight / 2 - r.top - r.height / 2) * f,
@@ -362,6 +396,7 @@ function initGL() {
       v.set(seg(0.24, 0.44) * (BOX.w / 2 + BL.w / 2 + 0.15), 0, -0.1);
       v2.set(wide ? BOX.w / 2 + 0.3 + BL.w / 2 : 0, wide ? 0 : -(BOX.h / 2 + 0.3 + BL.h / 2), 0.25);
       blister.position.lerpVectors(v, v2, present).z += Math.sin(Math.PI * present) * 0.9; // pass in front of the box
+      blister.rotation.set(-0.38 * present, -0.12 * present, 0); // tilt back so the pockets show their depth, as in the photos
 
       q.multiply(tq.setFromAxisAngle(Y, yaw - (1 - spin) * 9 - 0.75 * turn));
       q.premultiply(tq.setFromEuler(e.set(leanX, 0, leanZ)));
@@ -385,7 +420,7 @@ function initGL() {
         if (land > 0) {
           v.lerp(v2.copy(POCKETS[k]).applyMatrix4(blister.matrixWorld), land).z += Math.sin(Math.PI * land) * 1.2 * s;
           tq.slerp(bq, land);
-          size = lerp(size, 0.2 * s, land);
+          size = lerp(size, 0.185 * s, land);
         }
         caps.setMatrixAt(k, m.compose(v, tq, sc.setScalar(size)));
       }

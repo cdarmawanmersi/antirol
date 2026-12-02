@@ -54,6 +54,9 @@ export default {
     safety: {
       title: 'Sebelum mengonsumsi',
       rows: [
+        // PENDING QA (apoteker): read from a blurry marketplace photo of the blister foil, matching the
+        // deck's 2 × 1 dose. Confirm against the leaflet. The BPOM number (POM TI…) was unreadable, so it is not shown.
+        { label: 'Aturan pakai', value: '2 x sehari 1 kapsul' },
         { label: 'Jangan dikonsumsi oleh', value: 'Penderita stroke perdarahan (hemoragik) akut, dan orang yang alergi terhadap ginseng atau Panax notoginseng.' },
         { label: 'Kehamilan dan menyusui', value: 'Tidak dianjurkan, karena keamanannya belum dibuktikan.' },
         { label: 'Efek samping', value: 'Pusing, jantung berdebar, atau ruam kulit. Reaksi alergi berat (anafilaksis) jarang terjadi.' },
@@ -115,6 +118,7 @@ export default {
     safety: {
       title: 'Before you take it',
       rows: [
+        { label: 'How to take', value: '1 capsule, twice a day' },
         { label: 'Do not take if you have', value: 'An acute bleeding (haemorrhagic) stroke, or an allergy to ginseng or Panax notoginseng.' },
         { label: 'Pregnancy and breastfeeding', value: 'Not recommended, because its safety has not been established.' },
         { label: 'Side effects', value: 'Dizziness, palpitations or a skin rash. A severe allergic reaction (anaphylaxis) is rare.' },
