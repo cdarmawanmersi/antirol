@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="id" data-theme="paper">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Antirol Soft Capsule</title>
+<meta name="description" content="Antirol Soft Capsule: kapsul lunak berisi saponin dari akar Panax notoginseng." />
+<meta name="theme-color" content="#C8102E" />
+<!-- Link previews (WhatsApp, LinkedIn). og:image must be an absolute URL: replace GANTI-DOMAIN once the site is hosted. -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Antirol Soft Capsule" />
+<meta property="og:description" content="Kapsul lunak berisi saponin dari akar Panax notoginseng." />
+<meta property="og:image" content="https://GANTI-DOMAIN/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet" />
+<style>
+/* Mobile first: base styles are for phones (most visitors); min-width queries add the desktop layout. */
+
+/* Theme colours. Keep in sync with THEMES in main.js (the WebGL background paints these). */
+:root { --paper: #FAF6F5; --paper-ink: #2B0A0F; --bg: #FAF6F5; --ink: #2B0A0F; --accent: #C8102E; --display: "Unbounded", system-ui, sans-serif; --body: "Plus Jakarta Sans", system-ui, sans-serif; --gutter: clamp(16px, 5vw, 72px); }
+html[data-theme="wine"] { --bg: #4A0711; --ink: #FBEDEA; --accent: #F2C7CC; }
+html[data-theme="gold"] { --bg: #F0B54A; --ink: #2B0A0F; --accent: #8E0F22; }
+html[data-theme="red"]  { --bg: #C8102E; --ink: #FFF6F4; --accent: #FFE3E6; }
+
+* { box-sizing: border-box; }
+html { background: var(--bg); transition: background-color .6s; -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { margin: 0; color: var(--ink); font: 400 17px/1.55 var(--body); transition: color .4s; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+body.over-box { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+
+.scene { position: fixed; inset: 0; z-index: 0; }
+.scene canvas { display: block; width: 100%; height: 100%; }
+nav, main, footer { position: relative; z-index: 1; }
+
+.skip { position: absolute; left: var(--gutter); top: -60px; z-index: 3; padding: 10px 18px; border-radius: 99px; background: var(--ink); color: var(--bg); }
+.skip:focus { top: 16px; }
+
+/* Nav: small type, but every target is at least 44px tall for thumbs. */
+nav { position: fixed; inset: 0 0 auto; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 8px var(--gutter) 20px; background: linear-gradient(var(--bg) 60%, transparent); }
+nav .mark { padding: 14px 0; font: 800 17px/1 var(--display); letter-spacing: -.03em; text-decoration: none; color: var(--accent); }
+nav ul { display: flex; align-items: center; gap: 12px; margin: 0; padding: 0; list-style: none; font-weight: 600; font-size: 13px; }
+nav ul a { display: block; padding: 14px 0; text-decoration: none; }
+.lang { position: relative; font: 600 13px/1 var(--body); padding: 7px 10px; border: 2px solid currentColor; border-radius: 99px; background: none; color: inherit; cursor: pointer; }
+.lang::after { content: ""; position: absolute; inset: -8px -6px; } /* larger hit area than the visible pill */
+
+section { padding: 96px var(--gutter); }
+.slot { width: 100%; height: 34vh; height: 34svh; }
+.slot .fallback { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+
+/* Pill shapes echo the soft capsule. */
+.pill { display: inline-block; padding: 15px 28px; border-radius: 99px; background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; transition: transform .2s; }
+
+/* Hero: wordmark, box, then the words, stacked */
+.hero { min-height: 100vh; min-height: 100svh; display: grid; grid-template-areas: "word" "slot" "sub" "copy"; align-content: center; padding-top: 80px; padding-bottom: 48px; }
+.hero h1 { display: contents; }
+.hero .word { grid-area: word; display: block; overflow: hidden; font: 800 clamp(64px, 14.5vw, 236px)/.9 var(--display); letter-spacing: -.055em; color: var(--accent); margin-left: -.04em; }
+.hero .word span { display: block; }
+.hero .slot { grid-area: slot; height: 40vh; height: 40svh; }
+.hero .sub { grid-area: sub; font: 400 clamp(22px, 2.6vw, 38px)/1.15 var(--display); letter-spacing: -.02em; }
+.hero .copy { grid-area: copy; display: grid; gap: 18px; justify-items: start; margin-top: 14px; }
+.hero p { max-width: 30ch; }
+.hero .hint { font-size: 14px; opacity: .7; }
+.hero .hint .tap, .hero .hint .click { display: none; }
+@media (hover: hover) { .hero .hint .click { display: inline; } }
+@media (hover: none) { .hero .hint .tap { display: inline; } }
+
+/* About: words light up as you scroll past */
+.about { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; gap: 32px; }
+.about p { font: 400 clamp(23px, 3.1vw, 44px)/1.3 var(--display); letter-spacing: -.02em; max-width: 24ch; }
+.about p span { transition: opacity .15s linear; }
+/* The plant tops the paragraph that names it; its stem fades into the first line. */
+.about { position: relative; grid-template-areas: "plant" "text" "slot"; }
+.about .plant { grid-area: plant; justify-self: end; width: clamp(120px, 34vw, 240px); height: auto; margin-bottom: -40px; filter: drop-shadow(0 12px 16px rgb(0 0 0 / .18)); }
+.about p { grid-area: text; }
+.about .slot { grid-area: slot; }
+/* Yunnan field, faded behind the words. Stays off the box slot: the box is drawn underneath the page. */
+.about .field { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: .32; mix-blend-mode: multiply; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 75% 32% at 50% 32%, #000 20%, transparent 80%); mask-image: radial-gradient(ellipse 75% 32% at 50% 32%, #000 20%, transparent 80%); }
+
+/* Process: pinned with native sticky, three steps. Box on top, text below. */
+.process { height: 320vh; height: 320svh; padding: 0; }
+.pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-rows: 42svh auto; align-content: start; gap: 8px; padding: 72px var(--gutter) 24px; }
+.pin .slot { order: -1; height: 100%; }
+.process h2 { font: 600 clamp(16px, 1.6vw, 22px)/1.3 var(--body); margin-bottom: 16px; }
+.panels { display: grid; }
+.panel { grid-area: 1 / 1; opacity: 0; transform: translateY(28px); transition: opacity .45s, transform .6s cubic-bezier(.16, 1, .3, 1); }
+.panel.on { opacity: 1; transform: none; }
+.panel { --n: clamp(56px, 9vw, 140px); position: relative; }
+.panel .n { font: 300 var(--n)/1 var(--display); letter-spacing: -.05em; color: var(--accent); }
+/* Step art sits beside the big number, rising into the empty space right of the heading. */
+.panel .art { position: absolute; right: 0; top: calc(var(--n) * -.6); height: calc(var(--n) * 1.6); width: auto; pointer-events: none; filter: drop-shadow(0 14px 18px rgb(0 0 0 / .35)); }
+.panel .art.drop { border-radius: 50%; filter: none; -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent); mask-image: radial-gradient(closest-side, #000 60%, transparent); }
+.panel h3 { font: 800 clamp(30px, 4.4vw, 64px)/1 var(--display); letter-spacing: -.04em; margin: 10px 0 14px; }
+.panel p { max-width: 34ch; }
+.pills { display: flex; gap: 10px; margin-top: 24px; }
+.pills span { width: 44px; height: 16px; border-radius: 99px; border: 2px solid currentColor; transition: background-color .3s; }
+.pills span.on { background: currentColor; }
+
+/* Pack: pinned stage, the box opens as you scroll */
+.pack { height: 420vh; height: 420svh; padding: 0; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-rows: auto 1fr auto; gap: 12px; padding: 72px var(--gutter) 24px; }
+.stage .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 24px; flex-wrap: wrap; }
+.stage .head p { font-size: 14px; opacity: .7; }
+.stage .slot { height: 100%; min-height: 0; }
+.pack h2 { font: 800 clamp(30px, 4.2vw, 64px)/1 var(--display); letter-spacing: -.04em; color: var(--accent); }
+.pack dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.pack dt { font-size: 13px; opacity: .7; }
+.pack dd { font: 600 15px/1.3 var(--body); } /* the narrow body face keeps six rows short on phones */
+
+/* Safety: plain sentences, so body type rather than display type */
+.safety h2 { font: 800 clamp(26px, 3.4vw, 48px)/1.05 var(--display); letter-spacing: -.035em; color: var(--accent); margin-bottom: 28px; }
+.safety dl { display: grid; gap: 20px; max-width: 60ch; }
+.safety dt { font-size: 14px; opacity: .7; }
+.safety { display: grid; }
+/* The photo's own pale backdrop matches the paper theme; a radial mask fades its square edge away. */
+.safety .caps { justify-self: center; width: min(72vw, 300px); height: auto; margin: -12px 0 8px; -webkit-mask-image: radial-gradient(closest-side at 50% 55%, #000 60%, transparent); mask-image: radial-gradient(closest-side at 50% 55%, #000 60%, transparent); }
+
+footer { padding: 96px var(--gutter) 24px; overflow: hidden; }
+footer p { max-width: 44ch; }
+/* Logos need a light ground whatever the theme, so the plate uses the fixed paper colours. */
+.makers { display: grid; gap: 10px; margin-top: 40px; } /* stacked on phones: the CR Sanjiu | KPC lockup is too wide for half a screen */
+.makers figure { margin: 0; display: grid; gap: 10px; align-content: start; padding: 14px 16px 16px; border-radius: 20px; background: var(--paper); color: var(--paper-ink); }
+.makers figcaption { font-size: 13px; opacity: .7; }
+.makers img { width: 100%; height: 34px; object-fit: contain; object-position: left center; }
+footer .big { display: block; font: 800 21.5vw/.8 var(--display); letter-spacing: -.06em; color: var(--accent); margin: 56px 0 0 -.04em; }
+footer .end { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; font-size: 14px; }
+footer .end a { padding: 14px 0; }
+
+/* Desktop: side-by-side layouts */
+@media (min-width: 768px) {
+  body { font-size: 18px; }
+  nav { padding: 12px var(--gutter) 28px; }
+  nav .mark { font-size: 20px; }
+  nav ul { gap: clamp(14px, 3vw, 36px); font-size: 15px; }
+  nav ul a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .lang { padding: 7px 12px; }
+  .lang:hover { background: var(--ink); color: var(--bg); }
+  .pill:hover { transform: scale(1.04); }
+  section { padding: 120px var(--gutter); }
+  .slot { height: min(56vh, 520px); }
+
+  .hero { grid-template-columns: 1fr 1.15fr; grid-template-areas: "word word" "sub slot" "copy slot"; grid-template-rows: auto auto 1fr; column-gap: 32px; padding-top: 96px; padding-bottom: 120px; }
+  .hero .slot { height: min(52vh, 540px); }
+  .hero .sub { align-self: end; margin-top: 4vh; }
+  .hero .copy { align-self: start; gap: 22px; margin-top: 22px; }
+  .hero p { font-size: 19px; }
+
+  .about { grid-template-columns: 1.3fr 1fr; grid-template-areas: "plant slot" "text slot"; align-items: center; row-gap: 0; }
+  .about .plant { justify-self: start; align-self: end; width: clamp(160px, 15vw, 230px); margin-bottom: -24px; }
+  .safety { grid-template-columns: 1.6fr 1fr; grid-template-areas: "title caps" "list caps"; column-gap: 48px; align-items: center; }
+  .safety h2 { grid-area: title; align-self: end; }
+  .safety dl { grid-area: list; align-self: start; }
+  .safety .caps { grid-area: caps; width: 100%; max-width: 420px; margin: 0; }
+  .about .field { -webkit-mask-image: radial-gradient(ellipse 40% 55% at 30% 50%, #000 25%, transparent 80%); mask-image: radial-gradient(ellipse 40% 55% at 30% 50%, #000 25%, transparent 80%); }
+
+  .pin { grid-template-columns: 1fr 1.1fr; grid-template-rows: none; align-content: normal; align-items: center; gap: 32px; padding: 96px var(--gutter) 64px; }
+  .pin .slot { order: 0; height: min(56vh, 520px); }
+  .process h2 { margin-bottom: 28px; }
+  .panel h3 { margin: 12px 0 18px; }
+  .panel p { font-size: 19px; }
+  .pills { margin-top: 40px; }
+
+  .stage { gap: 16px; padding: 88px var(--gutter) 40px; }
+  .stage .head p { font-size: 15px; }
+  .pack dl { grid-template-columns: repeat(3, 1fr); gap: 20px 24px; }
+  .pack dt { font-size: 14px; }
+  .pack dd { font: 600 clamp(16px, 1.4vw, 21px)/1.25 var(--display); letter-spacing: -.02em; }
+  .safety dl { grid-template-columns: 1fr 1fr; gap: 28px 48px; max-width: none; }
+
+  footer { padding: 120px var(--gutter) 32px; }
+  footer p { font-size: 19px; }
+  .makers { grid-template-columns: repeat(2, max-content); gap: 16px; margin-top: 48px; }
+  .makers figure { padding: 18px 28px 22px; }
+  .makers img { width: auto; height: 46px; }
+  footer .big { margin-top: 72px; }
+  footer .end { margin-top: 32px; }
+}
+
+/* One orchestrated entrance; timed to the box drop in main.js */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .word span { animation: rise 1s cubic-bezier(.16, 1, .3, 1) 1.15s both; }
+  .hero .sub, .hero .copy > * { animation: fade .8s ease-out 1.45s both; }
+  .hero .copy > :nth-child(1) { animation-delay: 1.55s; }
+  .hero .copy > :nth-child(2) { animation-delay: 1.65s; }
+  .hero .copy > :nth-child(3) { animation-delay: 1.75s; }
+  nav { animation: drop .8s cubic-bezier(.16, 1, .3, 1) 1.3s both; }
+}
+@keyframes rise { from { transform: translateY(105%); } }
+@keyframes fade { from { opacity: 0; transform: translateY(14px); } }
+@keyframes drop { from { transform: translateY(-120%); } }
+</style>
+</head>
+<body>
+<!-- All copy comes from content.js; elements name their text with data-i18n / data-i18n-label. -->
+<a class="skip" href="#konten" data-i18n="nav.skip"></a>
+<div class="scene" aria-hidden="true"></div>
+
+<nav>
+  <a class="mark" href="#top" data-i18n-label="nav.home">Antirol</a>
+  <ul>
+    <li><a href="#tentang" data-i18n="nav.about"></a></li>
+    <li><a href="#proses" data-i18n="nav.process"></a></li>
+    <li><a href="#kemasan" data-i18n="nav.pack"></a></li>
+    <li><button class="lang" type="button" data-lang-toggle data-i18n="nav.switchTo" data-i18n-label="nav.switchLabel"></button></li>
+  </ul>
+</nav>
+
+<main id="konten">
+  <section class="hero" id="top" data-bg="paper">
+    <h1><span class="word"><span>Antirol</span></span> <span class="sub">Soft Capsule</span></h1>
+    <div class="copy">
+      <p data-i18n="hero.lead"></p>
+      <a class="pill" href="#kemasan" data-i18n="hero.cta"></a>
+      <span class="hint"><span class="click" data-i18n="hero.hintClick"></span><span class="tap" data-i18n="hero.hintTap"></span></span>
+    </div>
+    <div class="slot" data-slot="hero"></div>
+  </section>
+
+  <section class="about" id="tentang" data-bg="paper">
+    <img class="field" src="./assets/field.webp" alt="" width="1600" height="893" loading="lazy" decoding="async" />
+    <img class="plant" src="./assets/plant.webp" alt="" width="900" height="850" loading="lazy" decoding="async" />
+    <p data-scrub></p>
+    <div class="slot" data-slot="about"></div>
+  </section>
+
+  <section class="process" id="proses" data-pin>
+    <div class="pin">
+      <div>
+        <h2 data-i18n="process.title"></h2>
+        <div class="panels">
+          <article class="panel" data-bg="wine">
+            <img class="art" src="./assets/root.webp" alt="" width="900" height="792" loading="lazy" decoding="async" />
+            <div class="n">01</div>
+            <h3 data-i18n="process.steps.0.title"></h3>
+            <p data-i18n="process.steps.0.text"></p>
+          </article>
+          <article class="panel" data-bg="gold">
+            <img class="art drop" src="./assets/saponin.webp" alt="" width="900" height="900" loading="lazy" decoding="async" />
+            <div class="n">02</div>
+            <h3 data-i18n="process.steps.1.title"></h3>
+            <p data-i18n="process.steps.1.text"></p>
+          </article>
+          <article class="panel" data-bg="red">
+            <div class="n">03</div>
+            <h3 data-i18n="process.steps.2.title"></h3>
+            <p data-i18n="process.steps.2.text"></p>
+          </article>
+        </div>
+        <div class="pills" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+      <div class="slot" data-slot="proses"></div>
+    </div>
+  </section>
+
+  <!-- Pinned: scrolling through it opens the box and fills the blister (see the opening sequence in main.js). -->
+  <section class="pack" id="kemasan" data-bg="paper" data-pin>
+    <div class="stage">
+      <div class="head">
+        <h2 data-i18n="pack.title"></h2>
+        <p data-i18n="pack.hint"></p>
+      </div>
+      <div class="slot" data-slot="kemasan"></div>
+      <dl data-rows="pack.rows"></dl>
+    </div>
+  </section>
+
+  <section class="safety" id="keamanan" data-bg="paper">
+    <h2 data-i18n="safety.title"></h2>
+    <img class="caps" src="./assets/capsules.webp" alt="" width="900" height="900" loading="lazy" decoding="async" />
+    <dl data-rows="safety.rows"></dl>
+  </section>
+</main>
+
+<footer data-bg="wine">
+  <p data-i18n="footer.note"></p>
+  <!-- Official logos from the reference deck, kept in their own colours on a paper plate. -->
+  <div class="makers">
+    <figure><figcaption data-i18n="footer.madeBy"></figcaption><img src="./assets/logo-crsanjiu-kpc.png" alt="CR Sanjiu, KPC Pharmaceuticals" width="517" height="92" /></figure>
+    <figure><figcaption data-i18n="footer.marketedBy"></figcaption><img src="./assets/logo-mersi.png" alt="mersi" width="348" height="90" /></figure>
+  </div>
+  <span class="big" aria-hidden="true">Antirol</span>
+  <div class="end"><span>Antirol Soft Capsule</span><a href="#top" data-i18n="footer.top"></a></div>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# This repo is PUBLIC. Keep secrets and internal material out.
+
+# API keys and local settings
+.env
+.env.*
+!.env.example
+
+# Internal reference material: the pharmacist's decks hold trade prices, sales targets,
+# doctors' names and competitor notes. AI originals and the cost log live here too.
+reference/
+
+# Superseded packshot: its pack text was wrong (3×12); the site uses the official render in assets/
+Antirol Soft Capsule Product Box.png
+
+# Build output and dependencies
+node_modules/
+dist/
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+*.log

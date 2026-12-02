@@ -1,0 +1,13 @@
+{
+  "name": "antirol",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun ./index.html",
+    "build": "bun build ./index.html --outdir dist --minify && bun -e \"await Bun.write('dist/og.jpg', Bun.file('assets/og.jpg'))\""
+  },
+  "dependencies": {
+    "lenis": "1.3.4",
+    "three": "0.181.0"
+  }
+}
